@@ -1,4 +1,4 @@
-const V='08b498f808',SHELL='fl-shell-'+V,DATA='fl-data',FILES=['./','shell.js','manifest.webmanifest','icon-180.png','icon-512.png','cover.webp'];
+const V='55ce7794ca',SHELL='fl-shell-'+V,DATA='fl-data',FILES=['./','shell.js','manifest.webmanifest','icon-180.png','icon-512.png','cover.webp'];
 const S=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('fl-shell-')&&x!=SHELL).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
